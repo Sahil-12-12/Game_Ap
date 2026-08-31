@@ -1,12 +1,21 @@
-import { Home, Gamepad2, Trophy } from 'lucide-react';
+import { Home, Gamepad2, Trophy, User } from 'lucide-react';
 
-export type Page = 'home' | 'game' | 'leaderboard';
+export type Page = 'home' | 'game' | 'leaderboard' | 'profile';
 
-export function BottomNav({ current, onNavigate }: { current: Page; onNavigate: (p: Page) => void }) {
+export function BottomNav({
+  current,
+  onNavigate,
+  isLoggedIn,
+}: {
+  current: Page;
+  onNavigate: (p: Page) => void;
+  isLoggedIn: boolean;
+}) {
   const items: { id: Page; label: string; icon: typeof Home }[] = [
     { id: 'home', label: 'Home', icon: Home },
     { id: 'game', label: 'Play', icon: Gamepad2 },
     { id: 'leaderboard', label: 'Ranks', icon: Trophy },
+    { id: 'profile', label: isLoggedIn ? 'Profile' : 'Login', icon: User },
   ];
 
   return (

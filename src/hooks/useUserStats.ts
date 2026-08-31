@@ -11,11 +11,15 @@ export function useUserStats() {
       return raw ? recalcUserStats(JSON.parse(raw)) : recalcUserStats({
         username: 'Guest', xp: 0, level: 1, streak: 0, highestScore: 0,
         lastPlayedDate: null, todayBestScore: 0, todayDate: null, totalGamesPlayed: 0,
+        totalCorrectAnswers: 0,
+        totalCorrectAnswers: 0,
       });
     } catch {
       return recalcUserStats({
         username: 'Guest', xp: 0, level: 1, streak: 0, highestScore: 0,
+        totalCorrectAnswers: 0,
         lastPlayedDate: null, todayBestScore: 0, todayDate: null, totalGamesPlayed: 0,
+        totalCorrectAnswers: 0,
       });
     }
   });

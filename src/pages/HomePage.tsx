@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Flame, Trophy, Zap, Star, Gamepad2, ArrowRight } from 'lucide-react';
+import { Flame, Trophy, Zap, Star, Gamepad2, ArrowRight, LogIn, UserRound } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { StatCard } from '@/components/StatCard';
 import { ProgressBar } from '@/components/ProgressBar';
@@ -17,11 +17,19 @@ export function HomePage({
   theme,
   onToggleTheme,
   onNavigate,
+  isLoggedIn,
+  onLogin,
+  onRegister,
+  onProfile,
 }: {
   stats: UserStats;
   theme: Theme;
   onToggleTheme: () => void;
   onNavigate: (p: Page) => void;
+  isLoggedIn: boolean;
+  onLogin: () => void;
+  onRegister: () => void;
+  onProfile: () => void;
 }) {
   const [board, setBoard] = useState<LeaderboardEntry[]>([]);
   const [boardLoading, setBoardLoading] = useState(true);
@@ -53,7 +61,24 @@ export function HomePage({
       {/* Header */}
       <header className="mb-6 flex items-center justify-between">
         <Logo />
-        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+        <div className="flex items-center gap-2">
+          {isLoggedIn ? (
+            <button
+              onClick={onProfile}
+              className="flex items-center gap-1.5 rounded-xl bg-primary-500/10 px-3 py-2 text-sm font-semibold text-primary-600 transition-colors hover:bg-primary-500/20 dark:text-primary-400"
+            >
+              <UserRound size={16} /> Profile
+            </button>
+          ) : (
+            <button
+              onClick={onLogin}
+              className="flex items-center gap-1.5 rounded-xl bg-primary-500/10 px-3 py-2 text-sm font-semibold text-primary-600 transition-colors hover:bg-primary-500/20 dark:text-primary-400"
+            >
+              <LogIn size={16} /> Log in
+            </button>
+          )}
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+        </div>
       </header>
 
       {/* Hero */}
@@ -70,13 +95,23 @@ export function HomePage({
           <p className="mt-2 max-w-md text-sm text-ink-500 dark:text-ink-400">
             Answer as many questions as you can in 60 seconds. Build your streak, earn XP, and climb the leaderboard.
           </p>
-          <button
-            onClick={() => onNavigate('game')}
-            className="btn-primary mt-5 w-full sm:w-auto animate-pulse-ring"
-          >
-            <Gamepad2 size={18} /> Start Challenge
-            <ArrowRight size={16} />
-          </button>
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
+            <button
+              onClick={() => onNavigate('game')}
+              className="btn-primary w-full animate-pulse-ring sm:w-auto"
+            >
+              <Gamepad2 size={18} /> Start Challenge
+              <ArrowRight size={16} />
+            </button>
+            {!isLoggedIn && (
+              <button
+                onClick={onRegister}
+                className="btn-outline w-full sm:w-auto"
+              >
+                Create account
+              </button>
+            )}
+          </div>
         </div>
       </section>
 

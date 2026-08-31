@@ -36,6 +36,8 @@ export interface UserStats {
   todayBestScore: number;
   todayDate: string | null;
   totalGamesPlayed: number;
+  totalCorrectAnswers: number;
+  totalCorrectAnswers: number;
 }
 
 export interface LeaderboardEntry {
@@ -43,7 +45,21 @@ export interface LeaderboardEntry {
   username: string;
   score: number;
   xp: number;
+  playerId: string | null;
+  userId: string | null;
+  userId: string | null;
   streak: number;
+  playerId: string | null;
+export interface AuthUser {
+  id: string;
+  email: string;
+}
+
+}
+
+export interface AuthUser {
+  id: string;
+  email: string;
 }
 
 export type Theme = 'light' | 'dark';

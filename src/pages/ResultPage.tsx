@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
-import { ArrowLeft, RotateCcw, Home, Trophy, Zap, Flame, Star, Target, CheckCircle, ListChecks, Loader2, AlertCircle } from 'lucide-react';
-import type { Page } from '@/components/BottomNav';
+import { ArrowLeft, RotateCcw, Home, Trophy, Zap, Flame, Star, Target, CheckCircle, ListChecks, Loader2, AlertCircle, UserPlus } from 'lucide-react';
 import type { GameOutcome } from '@/pages/GamePage';
 import type { UserStats } from '@/types';
 import { getMotivationalMessage } from '@/utils/motivation';
@@ -14,18 +13,22 @@ export function ResultPage({
   stats,
   saving = false,
   saveError = false,
+  wasGuest = false,
   onPlayAgain,
   onHome,
   onLeaderboard,
+  onCreateAccount,
   onExit,
 }: {
   outcome: GameOutcome;
   stats: UserStats;
   saving?: boolean;
   saveError?: boolean;
+  wasGuest?: boolean;
   onPlayAgain: () => void;
   onHome: () => void;
   onLeaderboard: () => void;
+  onCreateAccount: () => void;
   onExit: () => void;
 }) {
   const message = useMemo(
@@ -65,6 +68,21 @@ export function ResultPage({
           </p>
         )}
       </div>
+
+      {/* Guest prompt */}
+      {wasGuest && !saving && (
+        <div className="card mt-4 flex flex-col items-center gap-3 p-5 text-center animate-fade-in">
+          <div className="grid h-12 w-12 place-items-center rounded-xl bg-primary-500/15 text-primary-500">
+            <UserPlus size={22} />
+          </div>
+          <p className="max-w-sm text-sm font-medium text-ink-600 dark:text-ink-300">
+            Create an account to save your progress and appear on the leaderboard.
+          </p>
+          <button onClick={onCreateAccount} className="btn-primary w-full sm:w-auto">
+            <UserPlus size={18} /> Create account
+          </button>
+        </div>
+      )}
 
       {/* Stats grid */}
       <section className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">

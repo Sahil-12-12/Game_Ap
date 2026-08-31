@@ -5,7 +5,13 @@ import { api } from '@/services/api';
 import { AdPlaceholder } from '@/components/AdPlaceholder';
 import { ErrorState } from '@/components/ErrorState';
 
-export function LeaderboardPage({ onExit }: { onExit: () => void }) {
+export function LeaderboardPage({
+  onExit,
+  currentUserId,
+}: {
+  onExit: () => void;
+  currentUserId: string | null;
+}) {
   const [tab, setTab] = useState<'all' | 'daily'>('all');
   const [allTime, setAllTime] = useState<LeaderboardEntry[]>([]);
   const [daily, setDaily] = useState<LeaderboardEntry[]>([]);
@@ -86,20 +92,33 @@ export function LeaderboardPage({ onExit }: { onExit: () => void }) {
           </p>
         ) : (
           <div className="divide-y divide-ink-100 dark:divide-ink-800">
-            {entries.map((e) => (
-              <div key={`${tab}-${e.rank}-${e.username}`} className="grid grid-cols-12 items-center gap-2 px-4 py-3 transition-colors hover:bg-ink-50 dark:hover:bg-ink-800/40">
-                <span className={`col-span-2 grid h-8 w-8 place-items-center rounded-full text-xs font-bold ${e.rank === 1 ? 'bg-warning-500/20 text-warning-600' : e.rank === 2 ? 'bg-ink-300/40 text-ink-500' : e.rank === 3 ? 'bg-accent-500/20 text-accent-600' : 'bg-ink-100 text-ink-500 dark:bg-ink-800'}`}>
-                  {e.rank}
-                </span>
-                <span className="col-span-5 truncate text-sm font-semibold">{e.username}</span>
-                <span className="col-span-2 text-right font-display text-sm font-bold text-primary-500 tabular-nums">{e.score}</span>
-                <span className="col-span-2 text-right text-sm tabular-nums text-ink-500 dark:text-ink-400">{e.xp}</span>
-                <span className="col-span-1 flex items-center justify-end gap-0.5 text-sm">
-                  <Flame size={13} className="text-accent-500" />
-                  {e.streak}
-                </span>
-              </div>
-            ))}
+            {entries.map((e) => {
+              const isMe = currentUserId !== null && e.userId !== null && e.userId === currentUserId;
+              return (
+                <div
+                  key={`${tab}-${e.rank}-${e.username}`}
+                  className={`grid grid-cols-12 items-center gap-2 px-4 py-3 transition-colors hover:bg-ink-50 dark:hover:bg-ink-800/40 ${isMe ? 'bg-primary-500/5 ring-1 ring-inset ring-primary-500/20' : ''}`}
+                >
+                  <span className={`col-span-2 grid h-8 w-8 place-items-center rounded-full text-xs font-bold ${e.rank === 1 ? 'bg-warning-500/20 text-warning-600' : e.rank === 2 ? 'bg-ink-300/40 text-ink-500' : e.rank === 3 ? 'bg-accent-500/20 text-accent-600' : 'bg-ink-100 text-ink-500 dark:bg-ink-800'}`}>
+                    {e.rank}
+                  </span>
+                  <span className="col-span-5 truncate text-sm font-semibold">
+                    {e.username}
+                    {isMe && (
+                      <span className="ml-1.5 rounded bg-primary-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-primary-600 dark:text-primary-400">
+                        You
+                      </span>
+                    )}
+                  </span>
+                  <span className="col-span-2 text-right font-display text-sm font-bold text-primary-500 tabular-nums">{e.score}</span>
+                  <span className="col-span-2 text-right text-sm tabular-nums text-ink-500 dark:text-ink-400">{e.xp}</span>
+                  <span className="col-span-1 flex items-center justify-end gap-0.5 text-sm">
+                    <Flame size={13} className="text-accent-500" />
+                    {e.streak}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
